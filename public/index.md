@@ -138,7 +138,7 @@ covers 2,700 RAGTruth answers inspected in part during development and 1,500 con
 test cases using real [Public Jira](https://doi.org/10.5281/zenodo.15719919) fields and template-generated claims.
 
 Core checks run locally. You control which data goes to optional judges, telemetry and storage.
-For a paid evaluation of missed errors and unnecessary reviews, contact Javier Marín at javier@groundlens.dev.
+We can evaluate a sample of your agent’s answers against their sources. You get a breakdown of missed errors, unnecessary reviews and recommended checks before deployment.
 
 ## FAQ
 
