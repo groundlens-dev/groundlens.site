@@ -1,7 +1,6 @@
 ---
 // The landing page. Its text is the same as public/index.md, the Markdown
 // twin served to language models: change one, change the other.
-import CloudOffer from "../components/landing/CloudOffer.astro";
 import Footer from "../components/landing/Footer.astro";
 import Head from "../components/landing/Head.astro";
 import Mark from "../components/landing/Mark.astro";
@@ -24,10 +23,6 @@ const faq = [
 		a: "No. The checks are exact and run in your process. A judge is optional, and it is the model you already use.",
 	},
 	{
-		q: "Does any data leave my machine?",
-		a: "No. The engine has no network code. Other systems are reached only through clients you create and pass in.",
-	},
-	{
 		q: "Is it deterministic?",
 		a: "The checks are: the same answer, passages and policy give the same content hash on Linux, macOS and Windows. A judge is not, and the record says so.",
 	},
@@ -41,7 +36,7 @@ const faq = [
 	},
 	{
 		q: "What does it cost?",
-		a: "The software costs nothing. Apache-2.0: engine, checks, policies, connectors, command line and MCP server. Measuring it on your answers and running it in your cloud is a paid service: write to javier@groundlens.dev.",
+		a: "The software costs nothing. Apache-2.0: engine, checks, policies, connectors, command line and MCP server. Measuring it on your answers and running it in your cloud is a paid service.",
 	},
 ];
 
@@ -266,6 +261,30 @@ record = verifier.<span class="c-f">check</span>(
       </div>
     </section>
 
+    <section id="data">
+      <div class="wrap">
+        <p class="kicker">Evaluation data</p>
+        <h2>What did we test?</h2>
+        <p class="sub">GroundLens uses explicit rules. There are no model weights to train. We used these datasets to evaluate version 7.0.0.</p>
+        <div class="datasets">
+          <div>
+            <h3>RAGTruth · 2,700 answers</h3>
+            <p>We compared decisions with human annotations across question answering, summarization and text generated from records. We inspected examples during development.</p>
+            <a href={github + "/blob/v7.0.0/BENCHMARKS.md"}>Review results and limitations ↗</a>
+          </div>
+          <div>
+            <h3>Public Jira · 1,500 test cases</h3>
+            <p>We paired real ticket fields with template-generated claims to test whether a value belonged to the right field. The wording was controlled, so results may differ on free text.</p>
+            <a href="https://doi.org/10.5281/zenodo.15719919">Explore the source records ↗</a>
+          </div>
+        </div>
+        <div id="processing">
+          <h3>Where does your data go?</h3>
+          <p>Core checks run locally. You choose which clients receive data when you connect a judge, telemetry or external storage.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="wrap">
         <p class="kicker">FAQ</p>
@@ -298,7 +317,6 @@ record = verifier.<span class="c-f">check</span>(
   </main>
 
   <Footer />
-  <CloudOffer />
 
   <script>
     for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {

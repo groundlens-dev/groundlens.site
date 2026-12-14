@@ -130,6 +130,16 @@ with `groundlens record verify` or with `glv`, a single binary that needs no
 Python. `groundlens measure` estimates the share of wrong answers among those
 that passed, from a small sample your team labels.
 
+## Evaluation data
+
+The deterministic engine uses explicit rules without model training.
+[GroundLens 7.0.0 evaluation](https://github.com/groundlens-dev/groundlens/blob/v7.0.0/BENCHMARKS.md)
+covers 2,700 RAGTruth answers inspected in part during development and 1,500 controlled
+test cases using real [Public Jira](https://doi.org/10.5281/zenodo.15719919) fields and template-generated claims.
+
+Core checks run locally. You control which data goes to optional judges, telemetry and storage.
+For a paid evaluation of missed errors and unnecessary reviews, contact Javier Marín at javier@groundlens.dev.
+
 ## FAQ
 
 ### Is GroundLens a hallucination detector?
@@ -140,11 +150,6 @@ GroundLens checks specific claims. With the field policy, a ticket status can be
 
 No. The checks are exact and run in your process. A
 judge is optional, and it is the model you already use.
-
-### Does any data leave my machine?
-
-No. The engine has no network code. Other systems are reached only through
-clients you create and pass in.
 
 ### Is it deterministic?
 
@@ -166,7 +171,7 @@ passages=...)`.
 
 The software costs nothing. Apache-2.0: engine, checks, policies, connectors,
 command line and MCP server. Measuring it on your answers and running it in
-your cloud is a paid service: write to javier@groundlens.dev.
+your cloud is a paid service.
 
 ## Links
 
