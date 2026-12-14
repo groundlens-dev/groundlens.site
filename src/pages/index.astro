@@ -7,9 +7,9 @@ import Head from "../components/landing/Head.astro";
 import Mark from "../components/landing/Mark.astro";
 import Nav from "../components/landing/Nav.astro";
 
-const title = "GroundLens — Guardrails for LLM answers";
+const title = "GroundLens — Deterministic Verification Engine";
 const sentence =
-	"GroundLens checks an LLM answer against its sources without a model, decides PASS, REVIEW or FAIL under your policy, and keeps a signed record.";
+	"GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance.";
 const github = "https://github.com/groundlens-dev/groundlens";
 const docs = "https://groundlens.readthedocs.io/en/latest";
 const gif = "https://raw.githubusercontent.com/groundlens-dev/groundlens/main/docs/assets/langfuse.gif";
@@ -17,11 +17,11 @@ const gif = "https://raw.githubusercontent.com/groundlens-dev/groundlens/main/do
 const faq = [
 	{
 		q: "Is GroundLens a hallucination detector?",
-		a: "It is narrower and stricter. It checks the figures in an answer against the passages the answer was written from, and the policy decides what a mismatch means. For sentences without figures, connect your own LLM judge.",
+		a: "GroundLens checks specific claims. With the field policy, a ticket status can be supported while a claim about payment remains unverified. A PASS alone cannot establish that every sentence is true.",
 	},
 	{
 		q: "Does it need a GPU, a model or an API key?",
-		a: "No. The checks are exact and run in your process in about a millisecond. A judge is optional, and it is the model you already use.",
+		a: "No. The checks are exact and run in your process. A judge is optional, and it is the model you already use.",
 	},
 	{
 		q: "Does any data leave my machine?",
@@ -53,7 +53,8 @@ const jsonLd = [
 		alternateName: "groundlens",
 		description: sentence,
 		applicationCategory: "DeveloperApplication",
-		applicationSubCategory: "LLM guardrails",
+		applicationSubCategory: "Deterministic verification",
+		image: "https://groundlens.dev/og.png",
 		operatingSystem: "Linux, macOS, Windows",
 		programmingLanguage: ["Python", "Rust"],
 		url: "https://groundlens.dev/",
@@ -89,8 +90,8 @@ const jsonLd = [
     <div class="hero">
       <div class="wrap">
         <Mark class="hero-mark" />
-        <h1>Guardrails for<br />LLM answers.</h1>
-        <p class="lede">{sentence}</p>
+        <h1>Deterministic<br /><span>Verification Engine</span></h1>
+        <p class="lede">Guardrails for AI-generated answers. Check figures, dates and structured fields against sources. Keep signed evidence for AI assurance and governance.</p>
         <div class="actions">
           <button class="btn btn-light install" type="button" data-copy="pip install groundlens" aria-label="Copy the install command">
             <span><span class="prompt">$</span> pip install groundlens</span>
@@ -99,6 +100,13 @@ const jsonLd = [
           <a class="btn" href={github}>Read the source ↗</a>
         </div>
         <p class="facts"><span>Free, Apache-2.0</span><span>No model</span><span>No network</span><span>Python 3.10+</span></p>
+
+        <dl class="benchmark">
+          <div><dt>Incorrect answers flagged</dt><dd>77%</dd></div>
+          <div><dt>Median latency</dt><dd>10.6 ms</dd></div>
+          <div><dt>LLM usage per check</dt><dd>0 tokens</dd></div>
+        </dl>
+        <p class="benchmark-note"><a href={github + "/blob/main/BENCHMARK.md"}>FinQA · GroundLens 6.0.5</a> · 189 answers · 17 of 22 incorrect answers flagged for review or rejected. Verification only.</p>
 
         <figure class="window">
           <img src={gif} width="1280" height="600" loading="eager"
@@ -111,11 +119,11 @@ const jsonLd = [
     <section>
       <div class="wrap">
         <p class="kicker">Why GroundLens</p>
-        <h2>A decision you can defend,<br />not another score.</h2>
+        <h2>What supports the decision?</h2>
         <div class="tiles">
-          <div class="tile"><div class="label">Deterministic</div><div class="value">Exact checks</div><p>First, with no LLM judge needed. The same answer gets the same result on every machine.</p></div>
+          <div class="tile"><div class="label">Deterministic</div><div class="value">Exact checks</div><p>Check figures, dates and fields locally with versioned rules.</p></div>
           <div class="tile"><div class="label">Provable</div><div class="value">Signed record</div><p>PASS, REVIEW or FAIL, with reasons, hashed and chained before the decision returns.</p></div>
-          <div class="tile"><div class="label">Measured</div><div class="value">Known error rate</div><p>You know the share of wrong answers among those that passed, with a confidence interval.</p></div>
+          <div class="tile"><div class="label">Measured</div><div class="value">Test your policy</div><p>Measure how often errors pass and how often valid answers go to review.</p></div>
           <div class="tile"><div class="label">Portable</div><div class="value">Rust engine</div><p>One implementation for Python and the command line, on Linux, macOS and Windows.</p></div>
         </div>
       </div>
@@ -128,11 +136,11 @@ const jsonLd = [
         <p class="sub">Your model writes an answer from the passages your retriever found. Before anyone acts on it, GroundLens:</p>
         <div class="split">
           <ol class="steps">
-            <li><b>Checks every figure.</b> It must be in the passages, or follow from figures that are: a sum, a difference, a ratio, a percentage change, compared as exact fractions in the locale and units the documents use.</li>
-            <li><b>Checks where each figure came from.</b> A real figure taken from another company, contract or year fails.</li>
+            <li><b>Checks recognized figures.</b> It must be in the passages, or follow from figures that are: a sum, a difference, a ratio, a percentage change, compared as exact fractions in the locale and units the documents use.</li>
+            <li><b>Checks the source.</b> Scope passages to one entity. With the field policy, compare claims to named JSON paths.</li>
             <li><b>Checks it is what was asked.</b> A percentage when the question asked for a percentage; euros when it asked for euros.</li>
             <li><b>Applies your policy.</b> PASS, REVIEW or FAIL, with the reasons a reviewer reads first.</li>
-            <li><b>Signs and stores the record</b> before it returns the decision. No stored record, no decision.</li>
+            <li><b>Signs the record.</b> Keep the evidence and policy hash for offline inspection.</li>
           </ol>
           <div>
 <pre><code><span class="c-k">import</span> groundlens <span class="c-k">as</span> gl
@@ -159,6 +167,28 @@ record = verifier.<span class="c-f">check</span>(
               <tr><td>Price</td><td>Free. Apache-2.0, all of it.</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="kicker">GroundLens 7 · Structured records</p>
+        <h2>One ticket, three decisions.</h2>
+        <p class="sub">The ticket contains only <code>{'{"status":"Open"}'}</code>. Select <code>groundlens_fields_v1</code> to check the answer against this JSON record.</p>
+        <div class="table-box">
+          <table class="facts-table">
+            <tbody>
+              <tr><td>PASS</td><td>“Status: Open.” The value matches the ticket.</td></tr>
+              <tr><td>FAIL</td><td>“Status: Closed.” The conflict is at <code>/status</code>.</td></tr>
+              <tr><td>REVIEW</td><td>“Status: Open and payment has been authorized.” Only the status is supported.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub">Plain text does not activate field checks. A policy can allow an answer with no supporting evidence.</p>
+        <div class="actions field-links">
+          <a class="btn" href={docs + "/getting-started/quickstart.html#verify-a-record"}>Try the example ↗</a>
+          <a class="btn" href={github + "/blob/main/BENCHMARKS.md"}>Results and limitations ↗</a>
         </div>
       </div>
     </section>

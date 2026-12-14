@@ -1,10 +1,10 @@
 :root {
-	--primary: #fc7604;
+	--primary: #98D6F5;
 	/* Needed for some hover effects. This is just the R, G and B values of the hex color above */
-	--primary-rgb: 252, 118, 4;
+	--primary-rgb: 152, 214, 245;
 	/* Used for links */
-	--primary-light: #fd9a42;
-	--primary-lightest: #fec08a;
+	--primary-light: #98D6F5;
+	--primary-lightest: #D3EDFF;
 }
 
 .overview-list {

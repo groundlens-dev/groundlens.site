@@ -1,26 +1,48 @@
 ---
 title: "GroundLens"
-description: "Guardrails for LLM answers. GroundLens checks an LLM answer against its sources without a model, decides PASS, REVIEW or FAIL under your policy, and keeps a signed record."
+description: "GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance."
 canonical: https://groundlens.dev
 ---
 
-# GroundLens
+# GroundLens · Deterministic Verification Engine
 
-Guardrails for LLM answers.
+Guardrails for AI-generated answers.
 
-GroundLens checks an LLM answer against its sources without a model, decides
-PASS, REVIEW or FAIL under your policy, and keeps a signed record.
+GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance.
 
 ```bash
 pip install groundlens
 ```
+
+[FinQA · GroundLens 6.0.5](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARK.md) · 189 answers.
+The default policy flagged 77% of incorrect answers (17 of 22) for review or rejection.
+Median latency was 10.6 ms. Verification used 0 LLM tokens.
+
+## Check a ticket with GroundLens 7
+
+Use `groundlens_fields_v1` with a JSON object as the source for one entity.
+The default policy remains focused on numeric checks.
+
+```python
+from groundlens import verify
+
+record = verify("Status: Open and payment has been authorized.",
+                ['{"status":"Open"}'], policy="groundlens_fields_v1")
+print(record.decision, record.has_support)  # REVIEW True
+```
+
+The status matches. The record says nothing about authorization. Inspect
+`record.evidence` to see which claim the source supports. Plain text does
+not activate field checks.
+
+[Read the RAGTruth and Jira evaluation](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARKS.md)
 
 ## What it does
 
 Your model writes an answer from the passages your retriever found. Before
 anyone acts on it, GroundLens:
 
-1. **Checks every figure.** It must be in the passages, or follow from figures
+1. **Checks recognized figures.** It must be in the passages, or follow from figures
    that are (a sum, a difference, a ratio, a percentage change), compared as
    exact fractions, in the locale and units the documents use.
 2. **Checks where each figure came from.** A real figure taken from another
@@ -112,13 +134,11 @@ that passed, from a small sample your team labels.
 
 ### Is GroundLens a hallucination detector?
 
-It is narrower and stricter. It checks the figures in an answer against the
-passages the answer was written from, and the policy decides what a mismatch
-means. For sentences without figures, connect your own LLM judge.
+GroundLens checks specific claims. With the field policy, a ticket status can be supported while a claim about payment remains unverified. A PASS alone cannot establish that every sentence is true.
 
 ### Does it need a GPU, a model or an API key?
 
-No. The checks are exact and run in your process in about a millisecond. A
+No. The checks are exact and run in your process. A
 judge is optional, and it is the model you already use.
 
 ### Does any data leave my machine?
