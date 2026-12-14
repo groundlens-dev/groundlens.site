@@ -1,11 +1,6 @@
 ---
-// The GroundLens mark: three bars narrowing to a point, drawn as SVG so it
-// stays sharp at any size and needs no 2,500-pixel PNG.
 const { class: className, title } = Astro.props;
 ---
-<svg class={className} viewBox="0 0 64 64" role={title ? "img" : undefined} aria-hidden={title ? undefined : "true"} aria-label={title}>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1a1e24" />
-  <rect x="14" y="17" width="36" height="7" fill="#e5574a" />
-  <rect x="19" y="29" width="26" height="7" fill="#2f6fbf" />
-  <rect x="24" y="41" width="16" height="7" fill="#2f6fbf" />
+<svg class={className} viewBox="0 0 100 100" role={title ? "img" : undefined} aria-hidden={title ? undefined : "true"} aria-label={title}>
+  <path d="M7 39C9 17 21 7 43 7H57C81 7 93 19 93 43V57C93 81 81 93 57 93H43C20 93 7 81 7 59C7 50 18 49 24 55L38 69L76 30" fill="none" stroke="#98D6F5" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -15,12 +15,12 @@ const config = defineConfig({
 		mdx(),
 		sitemap(),
 		spectre({
-			name: 'groundlens',
-			themeColor: '#fc7604',
+			name: 'GroundLens',
+			themeColor: '#030E29',
 			openGraph: {
 				home: {
 					title: 'GroundLens',
-					description: 'Guardrails for LLM answers. GroundLens checks an LLM answer against its sources without a model, decides PASS, REVIEW or FAIL under your policy, and keeps a signed record.',
+					description: 'GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance.',
 				},
 				blog: {
 					title: 'Blog',
@@ -28,7 +28,7 @@ const config = defineConfig({
 				},
 				projects: {
 				    title: 'Projects',
-				    description: 'GroundLens, guardrails for LLM answers, and the research it grew from.',
+				    description: 'GroundLens, the deterministic verification engine, and the research it grew from.',
 				},
 			},
 		}),

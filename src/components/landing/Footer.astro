@@ -1,14 +1,38 @@
 ---
-const github = "https://github.com/groundlens-dev/groundlens";
+import CloudOffer from "./CloudOffer.astro";
+import Mark from "./Mark.astro";
+const repo = "https://github.com/groundlens-dev/groundlens";
+const groups = [
+  ["Product", [["Documentation", "https://groundlens.readthedocs.io/"], ["Compare", "/compare"], ["Release notes", repo + "/releases"], ["For agents", "/llms.txt"]]],
+  ["Data & assurance", [["Evaluation datasets", "/#data"], ["Results & limitations", repo + "/blob/main/BENCHMARKS.md"], ["Data handling", "/#processing"], ["Security policy", repo + "/security/policy"]]],
+  ["Open source", [["GitHub", repo], ["Python · PyPI", "https://pypi.org/project/groundlens/"], ["Rust · crates.io", "https://crates.io/crates/groundlens"], ["Report a bug", repo + "/issues/new/choose"]]],
+] as const;
 ---
-<footer>
+<footer id="contact">
   <div class="wrap">
-    <span>GroundLens · Apache-2.0</span>
-    <a href={github}>GitHub</a>
-    <a href="https://pypi.org/project/groundlens/">PyPI</a>
-    <a href="https://groundlens.readthedocs.io">Docs</a>
-    <a href="/compare">Compare</a>
-    <a href="/llms.txt">llms.txt</a>
-    <a class="right" href="mailto:javier@groundlens.dev">javier@groundlens.dev</a>
+    <div class="advisory">
+      <div>
+        <p class="kicker">AI assurance advisory</p>
+        <h2>Which errors reach your users?</h2>
+        <p>Javier Marín can evaluate a sample of your assistant’s answers against their sources. You get a breakdown of missed errors, unnecessary reviews and recommended checks before deployment.</p>
+      </div>
+      <div class="contact-actions">
+        <CloudOffer />
+        <a href="mailto:javier@groundlens.dev">javier@groundlens.dev</a>
+      </div>
+    </div>
+    <div class="directory">
+      <div>
+        <a class="brand" href="/"><Mark /> GroundLens</a>
+        <p>Deterministic verification for AI-generated answers.</p>
+      </div>
+      {groups.map(([label, links]) => (
+        <nav aria-label={label}>
+          <h3>{label}</h3>
+          {links.map(([name, href]) => <a href={href}>{name}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="legal"><span>© {new Date().getUTCFullYear()} GroundLens</span><a href={repo + "/blob/main/LICENSE"}>Apache License 2.0 ↗</a></div>
   </div>
 </footer>

@@ -1,6 +1,25 @@
 # GroundLens
 
-> Guardrails for LLM answers. GroundLens checks an LLM answer against its sources without a model, decides PASS, REVIEW or FAIL under your policy, and keeps a signed record. Open source (Apache-2.0), a Python package with a Rust engine. `pip install groundlens`.
+> GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance. Open source (Apache-2.0), a Python package with a Rust engine. `pip install groundlens`.
+
+## Check a ticket with GroundLens 7
+
+Use `groundlens_fields_v1` with a JSON object as the source for one entity.
+The default policy remains focused on numeric checks.
+
+```python
+from groundlens import verify
+
+record = verify("Status: Open and payment has been authorized.",
+                ['{"status":"Open"}'], policy="groundlens_fields_v1")
+print(record.decision, record.has_support)  # REVIEW True
+```
+
+The status matches. The record says nothing about authorization. Inspect
+`record.evidence` to see which claim the source supports. Plain text does
+not activate field checks.
+
+[Read the RAGTruth and Jira evaluation](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARKS.md)
 
 ## When to use GroundLens
 
@@ -28,7 +47,7 @@ record.decision   # "FAIL"
 record.reasons    # ['c2: groundlens.numeric contradicted: €42.1 million not in sources; nearest 41200000 EUR in ctx-0 ...']
 ```
 
-- `Verifier(policy, signer=, sink=, judge=, observers=, locale=, rounding=)`. `policy` is `groundlens_default_v1` (default), `eu_ai_act_high_risk_v1`, or a YAML file that can `extends` either.
+- `Verifier(policy, signer=, sink=, judge=, observers=, locale=, rounding=)`. `policy` is `groundlens_default_v1` (default), `groundlens_fields_v1` (7.0+), `eu_ai_act_high_risk_v1`, or a custom YAML policy.
 - `check(answer=, passages=, question=, scope=, risk_class=)`. Passages are strings or `(id, text, provenance)` tuples. `question` turns on the intent check; `scope` turns on the scope check.
 - Decisions: `PASS`, `REVIEW`, `FAIL`. A check that could not run, a judge that timed out and a missing required scope key are `REVIEW`, never `PASS`. If the record cannot be stored, `check` raises and no decision comes back.
 - Judges: `gl.judges.openai_compatible(client, model)` (OpenAI, vLLM, Ollama, any compatible gateway), `gl.judges.azure_openai(client, deployment)`, `gl.judges.bedrock(client, model_id)`. The shipped policies forbid a judge; a policy that wants one says `judge: {required: true}` and `verifiers: {forbidden: []}`.
