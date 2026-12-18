@@ -1,7 +1,7 @@
 ---
 title: "GroundLens and other tools"
 description: "When to use GroundLens, and when an evaluation framework, a guardrails library or an observability platform is the better tool. They work together."
-canonical: https://groundlens.dev/compare
+canonical: https://groundlens.dev/compare/
 ---
 
 # GroundLens and other tools

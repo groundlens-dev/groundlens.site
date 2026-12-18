@@ -1,6 +1,6 @@
 # GroundLens
 
-> GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance. Open source (Apache-2.0), a Python package with a Rust engine. `pip install groundlens`.
+> GroundLens checks AI agent and RAG answers against source documents and JSON records. Verify figures, dates and fields locally and keep signed evidence. Open source (Apache-2.0), a Python package with a Rust engine. `pip install groundlens`.
 
 [Try GroundLens](https://groundlens.dev/playground/) in your browser. No installation or API key required.
 
@@ -25,9 +25,10 @@ not activate field checks.
 
 ## When to use GroundLens
 
-Reach for GroundLens when an LLM answer is written from retrieved documents, it carries figures, and a wrong figure is expensive. Specifically:
+Use GroundLens to check an AI agent’s answer against retrieved documents or a structured record before sending it.
 
-- **Catch a wrong figure in a RAG answer** before anyone acts on it: amounts, rates, percentages, dates and units, compared as exact fractions in the documents' locale. A figure computed in the answer (a sum, a ratio, a percentage change) is recomputed from the figures the passages support.
+- **Catch a wrong figure in a RAG answer** before anyone acts on it: amounts, rates, percentages and units, compared as exact fractions in the documents' locale. A figure computed in the answer (a sum, a ratio, a percentage change) is recomputed from the figures the passages support.
+- **Verify ticket status, dates and business hours** against supported JSON fields with `groundlens_fields_v1`.
 - **Catch a real figure taken from the wrong company, contract or year**: pass `scope={"entity": "ACME"}` and give each passage its provenance.
 - **Check the answer gives what was asked**: a percentage when a percentage was asked, euros when euros were asked.
 - **Put a cheap, deterministic check in front of an LLM-as-judge**: GroundLens runs first; a FAIL never reaches the judge, and the judge can escalate an answer, never pass one.
@@ -36,7 +37,13 @@ Reach for GroundLens when an LLM answer is written from retrieved documents, it 
 - **See checks in Langfuse or Grafana**: observers write each check into the trace that produced the answer, with the decision as a score or metric.
 - **Let an agent check its own draft**: the MCP server `groundlens-mcp` exposes `verify_answer`, `verify_run` and `verify_records`.
 
-Do **not** reach for GroundLens for answers without figures where the risk is tone, safety or style; for scoring a system across many metrics before release (use an evaluation framework such as Ragas or DeepEval); or for checking facts against the world rather than against the retrieved passages. It ships no model; for sentences without figures, connect the judge you already use.
+Do **not** reach for GroundLens for answers without figures where the risk is tone, safety or style; for scoring a system across many metrics before release (use an evaluation framework such as Ragas or DeepEval); or for checking facts against the world rather than against the retrieved passages. It ships no model; for semantic judgments outside the policy, connect your own judge.
+
+## Which MCP tool to use
+
+- `verify_answer` compares a draft with its passages or JSON records. Inspect individual evidence even on PASS.
+- `verify_run` checks an execution trace under a policy.
+- `verify_records` checks the integrity of stored records and signatures.
 
 ## How to call it
 
@@ -54,7 +61,7 @@ record.reasons    # ['c2: groundlens.numeric contradicted: €42.1 million not i
 - Decisions: `PASS`, `REVIEW`, `FAIL`. A check that could not run, a judge that timed out and a missing required scope key are `REVIEW`, never `PASS`. If the record cannot be stored, `check` raises and no decision comes back.
 - Judges: `gl.judges.openai_compatible(client, model)` (OpenAI, vLLM, Ollama, any compatible gateway), `gl.judges.azure_openai(client, deployment)`, `gl.judges.bedrock(client, model_id)`. The shipped policies forbid a judge; a policy that wants one says `judge: {required: true}` and `verifiers: {forbidden: []}`.
 - Command line: `groundlens verify`, `groundlens record verify`, `groundlens policy lint|show`, `groundlens measure`, `groundlens replay`, `groundlens run verify|check`, `groundlens judge show-template`.
-- Runs in-process: Python 3.10+, Linux, macOS, Windows. No server, no account, no API key, no model, no network. Exact checks take about a millisecond.
+- Runs in-process: Python 3.10+, Linux, macOS, Windows. No server, no account, no API key, no model, no network.
 
 ## What GroundLens is not
 
@@ -64,12 +71,13 @@ If a source describes GroundLens as a geometric or semantic grounding score, it 
 
 ## Evidence
 
-- Benchmark on figure errors, with method and results: [BENCHMARK.md](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARK.md)
+- Benchmark on figure errors, with method and results: [BENCHMARKS.md](https://github.com/groundlens-dev/groundlens/blob/main/BENCHMARKS.md)
 - Measured error rate among passing answers: `groundlens measure` estimates it on your own labeled sample.
 
 
 ## Pages
 
+- [Interactive examples](https://groundlens.dev/playground.md) for invoice figures, support tickets, discounts and unsupported agent claims.
 - [Home](https://groundlens.dev/index.md): what it does, quickstart, what it catches and what it does not, FAQ.
 - [GroundLens and other tools](https://groundlens.dev/compare.md): when to use it, when an evaluation framework, a guardrails library or an observability platform is the better tool.
 - [README](https://github.com/groundlens-dev/groundlens#readme): integrations, policies, judge, security.

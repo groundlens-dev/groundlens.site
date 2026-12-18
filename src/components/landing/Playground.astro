@@ -1,0 +1,57 @@
+---
+import scenarios from "../../scenarios.json";
+import "../../styles/playground.css";
+---
+  <p>Edit either side and verify again. Your inputs stay in this browser.</p>
+  <nav aria-label="Examples">
+    {Object.entries(scenarios).map(([id, [label]]) =>
+      <a data-case={id} href={"/playground/?case=" + id}>{label}</a>)}
+  </nav>
+  <form id="check">
+    <div class="pair">
+      <label>Source<textarea id="source" required maxlength="8000" spellcheck="false" autocomplete="off">{scenarios.finance[1]}</textarea></label>
+      <label>AI answer<textarea id="answer" required maxlength="4000" spellcheck="false" autocomplete="off">{scenarios.finance[2]}</textarea></label>
+    </div>
+    <div class="bar">
+      <label>Policy
+        <select id="policy">
+          <option value="numeric">Numbers · text</option>
+          <option value="fields">Fields · JSON object</option>
+        </select>
+      </label>
+      <button type="button" id="reset">Reset example</button>
+      <button class="btn btn-light" id="verify" disabled>Verify answer →</button>
+    </div>
+  </form>
+  <noscript>Enable JavaScript and WebAssembly to run the engine locally.</noscript>
+  <div aria-live="polite">
+    <p id="notice"></p>
+    <div id="result" hidden>
+      <div class="bar"><strong id="verdict"></strong><span id="summary"></span></div>
+      <ul id="checks"></ul>
+    </div>
+  </div>
+  <div id="exports" hidden>
+    <div class="bar">
+      <a class="btn" id="download" download="groundlens.jsonl">↓ Signed record</a>
+      <button id="share">Copy original example link</button>
+    </div>
+    <details>
+      <summary>Reproduce in Python</summary>
+      <pre><code id="python"></code></pre>
+      <button id="copy">Copy Python</button>
+    </details>
+    <details>
+      <summary>Inspect the record</summary>
+      <p>The file can contain your inputs. A temporary browser key signs each check. This proves integrity, not the identity of the author.</p>
+      <pre>groundlens record verify groundlens.jsonl</pre>
+      <pre id="record"></pre>
+    </details>
+  </div>
+  <p id="feedback" role="status"></p>
+  <div class="bar links">
+    <a href="https://groundlens.readthedocs.io/">Integration guide ↗</a>
+    <a href="https://github.com/groundlens-dev/groundlens/tree/v7.0.1">Rust source ↗</a>
+    <a href="#contact">Request an evaluation →</a>
+  </div>
+<script src="../../playground.js"></script>

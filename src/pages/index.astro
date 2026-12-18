@@ -3,17 +3,22 @@
 // twin served to language models: change one, change the other.
 import Footer from "../components/landing/Footer.astro";
 import Head from "../components/landing/Head.astro";
+import Playground from "../components/landing/Playground.astro";
 import Mark from "../components/landing/Mark.astro";
 import Nav from "../components/landing/Nav.astro";
 
-const title = "GroundLens — Deterministic Verification Engine";
+const title = "GroundLens — Deterministic Verification Engine for AI Agents";
 const sentence =
-	"GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance.";
+	"GroundLens checks AI agent and RAG answers against source documents and JSON records. Verify figures, dates and fields locally and keep signed evidence.";
 const github = "https://github.com/groundlens-dev/groundlens";
 const docs = "https://groundlens.readthedocs.io/en/latest";
 const gif = "https://raw.githubusercontent.com/groundlens-dev/groundlens/main/docs/assets/langfuse.gif";
 
 const faq = [
+	{
+		q: "How do I verify an AI agent’s answer against its sources?",
+		a: "Pass the draft answer and the retrieved passages to GroundLens before the agent responds. The default policy checks numbers. For a ticket or another JSON record, use groundlens_fields_v1 and inspect the evidence for each claim.",
+	},
 	{
 		q: "Is GroundLens a hallucination detector?",
 		a: "GroundLens checks specific claims. With the field policy, a ticket status can be supported while a claim about payment remains unverified. A PASS alone cannot establish that every sentence is true.",
@@ -43,12 +48,17 @@ const faq = [
 const jsonLd = [
 	{
 		"@context": "https://schema.org",
-		"@type": "SoftwareApplication",
+		"@type": ["SoftwareApplication", "SoftwareSourceCode"],
+		"@id": "https://groundlens.dev/#software",
 		name: "GroundLens",
 		alternateName: "groundlens",
 		description: sentence,
 		applicationCategory: "DeveloperApplication",
-		applicationSubCategory: "Deterministic verification",
+		applicationSubCategory: "AI agent and RAG answer verification",
+		featureList: ["Numeric verification", "Date and time checks", "JSON field checks", "Signed evidence records", "MCP server"],
+		softwareHelp: { "@type": "WebPage", url: docs + "/" },
+		installUrl: "https://pypi.org/project/groundlens/",
+		sameAs: [github, "https://pypi.org/project/groundlens/", "https://crates.io/crates/groundlens"],
 		image: "https://groundlens.dev/og.png",
 		operatingSystem: "Linux, macOS, Windows",
 		programmingLanguage: ["Python", "Rust"],
@@ -58,8 +68,6 @@ const jsonLd = [
 		license: "https://www.apache.org/licenses/LICENSE-2.0",
 		isAccessibleForFree: true,
 		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-		keywords:
-			"LLM guardrails, RAG answer verification, hallucination detection without an LLM, LLM-as-a-judge, deterministic LLM evaluation, EU AI Act record keeping, AI audit trail, signed records, Langfuse, OpenTelemetry, MCP",
 		author: { "@type": "Person", name: "Javier Marín", email: "javier@groundlens.dev" },
 	},
 	{
@@ -85,10 +93,10 @@ const jsonLd = [
     <div class="hero">
       <div class="wrap">
         <Mark class="hero-mark" />
-        <h1>Deterministic<br /><span>Verification Engine</span></h1>
-        <p class="lede">Guardrails for AI-generated answers. Check figures, dates and structured fields against sources. Keep signed evidence for AI assurance and governance.</p>
+        <h1>Deterministic Verification Engine <span>for AI Agents</span></h1>
+        <p class="lede">GroundLens checks figures, dates and structured fields in AI answers against your sources. Your policy returns PASS, REVIEW or FAIL with a signed record.</p>
         <div class="actions">
-          <a class="btn btn-light" href="/playground/">Try GroundLens →</a>
+          <a class="btn btn-light" href="#playground">Try GroundLens ↓</a>
           <button class="btn install" type="button" data-copy="pip install groundlens" aria-label="Copy the install command">
             <span><span class="prompt">$</span> pip install groundlens</span>
             <span class="copy" aria-hidden="true">copy</span>
@@ -102,72 +110,19 @@ const jsonLd = [
           <div><dt>Median latency</dt><dd>10.6 ms</dd></div>
           <div><dt>LLM usage per check</dt><dd>0 tokens</dd></div>
         </dl>
-        <p class="benchmark-note"><a href={github + "/blob/main/BENCHMARK.md"}>FinQA · GroundLens 6.0.5</a> · 189 answers · 17 of 22 incorrect answers flagged for review or rejected. Verification only.</p>
+        <p class="benchmark-note"><a href={github + "/blob/main/BENCHMARKS.md#605-baseline"}>FinQA · GroundLens 6.0.5</a> · 189 answers · 17 of 22 incorrect answers flagged for review or rejected. Verification only.</p>
 
-        <figure class="window">
-          <img src={gif} width="1280" height="600" loading="eager"
-            alt="Langfuse showing GroundLens checks of a credit assistant: traces filtered by level, a FAIL opened with its reasons, its score and the time each check took." />
-        </figure>
-        <p class="caption">Each check inside the Langfuse trace of the answer it checked: the decision, the reasons and the time each step took.</p>
       </div>
     </div>
 
-    <section>
+    <section id="playground" class="lab">
       <div class="wrap">
-        <p class="kicker">Why GroundLens</p>
-        <h2>What supports the decision?</h2>
-        <div class="tiles">
-          <div class="tile"><div class="label">Deterministic</div><div class="value">Exact checks</div><p>Check figures, dates and fields locally with versioned rules.</p></div>
-          <div class="tile"><div class="label">Provable</div><div class="value">Signed record</div><p>PASS, REVIEW or FAIL, with reasons, hashed and chained before the decision returns.</p></div>
-          <div class="tile"><div class="label">Measured</div><div class="value">Test your policy</div><p>Measure how often errors pass and how often valid answers go to review.</p></div>
-          <div class="tile"><div class="label">Portable</div><div class="value">Rust engine</div><p>One implementation for Python and the command line, on Linux, macOS and Windows.</p></div>
-        </div>
+        <h2>Try GroundLens in your browser</h2>
+        <Playground />
       </div>
     </section>
 
-    <section id="how">
-      <div class="wrap">
-        <p class="kicker">How it works</p>
-        <h2>Five steps between the answer<br />and anyone who acts on it.</h2>
-        <p class="sub">Your model writes an answer from the passages your retriever found. Before anyone acts on it, GroundLens:</p>
-        <div class="split">
-          <ol class="steps">
-            <li><b>Checks recognized figures.</b> It must be in the passages, or follow from figures that are: a sum, a difference, a ratio, a percentage change, compared as exact fractions in the locale and units the documents use.</li>
-            <li><b>Checks the source.</b> Scope passages to one entity. With the field policy, compare claims to named JSON paths.</li>
-            <li><b>Checks it is what was asked.</b> A percentage when the question asked for a percentage; euros when it asked for euros.</li>
-            <li><b>Applies your policy.</b> PASS, REVIEW or FAIL, with the reasons a reviewer reads first.</li>
-            <li><b>Signs the record.</b> Keep the evidence and policy hash for offline inspection.</li>
-          </ol>
-          <div>
-<pre><code><span class="c-k">import</span> groundlens <span class="c-k">as</span> gl
-
-verifier = gl.<span class="c-f">Verifier</span>(sink=gl.sinks.<span class="c-f">jsonl</span>(<span class="c-s">"records/"</span>))
-record = verifier.<span class="c-f">check</span>(
-    answer=<span class="c-s">"Revenue was €42.1 million."</span>,
-    passages=[<span class="c-s">"Revenue reached €41.2 million."</span>],
-)
-<span class="c-f">print</span>(record.decision, record.reasons)</code></pre>
-<pre class="out"><code><span class="fail">FAIL</span> ['c2: groundlens.numeric contradicted:
-  €42.1 million not in sources; nearest 41200000 EUR
-  in ctx-0 (relative distance 0.021)']</code></pre>
-          </div>
-        </div>
-
-        <div class="table-box">
-          <table class="facts-table">
-            <tbody>
-              <tr><td>For</td><td>Teams whose LLM answers carry figures: finance, credit, insurance, legal, procurement, reporting.</td></tr>
-              <tr><td>Runs</td><td>In your process. Python 3.10+, Linux, macOS, Windows. No server, no account, no API key, no model, no network.</td></tr>
-              <tr><td>Works with</td><td>Langfuse, Grafana and any OpenTelemetry backend, MCP clients, your LLM judge (OpenAI-compatible, Azure OpenAI, Bedrock), AWS KMS, Azure Key Vault, PKCS#11 HSMs, S3 Object Lock, Azure Blob, Postgres.</td></tr>
-              <tr><td>Engine</td><td>Rust. One implementation: the same answer gives the same content hash on every machine.</td></tr>
-              <tr><td>Price</td><td>Free. Apache-2.0, all of it.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section>
+    <section id="ticket">
       <div class="wrap">
         <p class="kicker">GroundLens 7 · Structured records</p>
         <h2>One ticket, three decisions.</h2>
@@ -189,6 +144,62 @@ record = verifier.<span class="c-f">check</span>(
       </div>
     </section>
 
+    <section id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>How GroundLens verifies a RAG answer</h2>
+        <p class="sub">Your model writes an answer from the passages your retriever found. Before anyone acts on it, GroundLens:</p>
+        <div class="split">
+          <ol class="steps">
+            <li><b>Checks recognized figures.</b> GroundLens looks for the figure in the source or recomputes it from a sum, difference, ratio or percentage change.</li>
+            <li><b>Checks the source.</b> Scope passages to one entity. With the field policy, compare claims to named JSON paths.</li>
+            <li><b>Checks it is what was asked.</b> It compares the requested unit with the one in the answer.</li>
+            <li><b>Applies your policy.</b> PASS, REVIEW or FAIL, with the reasons a reviewer reads first.</li>
+            <li><b>Signs the record.</b> Keep the evidence and policy hash for offline inspection.</li>
+          </ol>
+          <div>
+<pre><code>Source    Revenue reached €41.2 million.
+Answer    Revenue was €42.1 million.</code></pre>
+<pre class="out"><code><span class="fail">FAIL</span> ['c2: groundlens.numeric contradicted:
+  €42.1 million not in sources; nearest 41200000 EUR
+  in ctx-0 (relative distance 0.021)']</code></pre>
+          </div>
+        </div>
+
+        <div class="table-box">
+          <table class="facts-table">
+            <tbody>
+              <tr><td>For</td><td>Teams whose LLM answers carry figures: finance, credit, insurance, legal, procurement, reporting.</td></tr>
+              <tr><td>Runs</td><td>In your process. Python 3.10+, Linux, macOS, Windows. No server, no account, no API key, no model, no network.</td></tr>
+              <tr><td>Works with</td><td>Langfuse, Grafana and any OpenTelemetry backend, MCP clients, your LLM judge (OpenAI-compatible, Azure OpenAI, Bedrock), AWS KMS, Azure Key Vault, PKCS#11 HSMs, S3 Object Lock, Azure Blob, Postgres.</td></tr>
+              <tr><td>Engine</td><td>Rust. One implementation: the same answer gives the same content hash on every machine.</td></tr>
+              <tr><td>Price</td><td>Free. Apache-2.0, all of it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <div class="wrap">
+        <p class="kicker">Integrations</p>
+        <h2>Connect GroundLens to your AI stack.</h2>
+        <div class="cards">
+          <div class="card"><h3>Langfuse</h3><p>Each check in the trace that produced the answer, as a guardrail observation, with the decision as a categorical score.</p><code>pip install "groundlens[langfuse]"</code></div>
+          <div class="card"><h3>Grafana and OpenTelemetry</h3><p>Spans and metrics through the providers your application already uses, and a ready dashboard.</p><code>pip install "groundlens[otel]"</code></div>
+          <div class="card"><h3>MCP</h3><p>Use <code>verify_answer</code> for a draft, <code>verify_run</code> for an execution trace and <code>verify_records</code> for a signed log.</p><code>pip install "groundlens[mcp]"</code></div>
+          <div class="card"><h3>Your judge</h3><p>OpenAI and any compatible server (vLLM, Ollama, your gateway), Azure OpenAI, Bedrock. You pass the client you already use.</p><code>gl.judges.openai_compatible(client, model)</code></div>
+          <div class="card"><h3>Your keys</h3><p>Records signed in AWS KMS, Azure Key Vault or a PKCS#11 HSM. The key never leaves it.</p><code>gl.signers.aws_kms(client, key_id)</code></div>
+          <div class="card"><h3>Your storage</h3><p>S3 Object Lock, Azure Blob, Postgres or JSON Lines. Written once, never overwritten.</p><code>gl.sinks.s3_object_lock(client, bucket)</code></div>
+        </div>
+        <figure class="window">
+          <img src={gif} width="1280" height="600" loading="lazy"
+            alt="Langfuse showing GroundLens checks of a credit assistant: traces filtered by level, a FAIL opened with its reasons, its score and the time each check took." />
+        </figure>
+        <p class="caption">Each check inside the Langfuse trace of the answer it checked: the decision, the reasons and the time each step took.</p>
+      </div>
+    </section>
+
     <section class="judge">
       <div class="wrap">
         <p class="kicker">Already running an LLM-as-judge?</p>
@@ -200,6 +211,30 @@ record = verifier.<span class="c-f">check</span>(
           <span class="node">judge, if not FAIL</span><span class="arrow">→</span>
           <span class="node">policy</span><span class="arrow">→</span>
           <span class="node">signed record</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="wrap">
+        <p class="kicker">Evaluation data</p>
+        <h2>GroundLens benchmarks and limitations</h2>
+        <p class="sub">GroundLens uses explicit rules. There are no model weights to train. We used these datasets to evaluate version 7.0.0.</p>
+        <div class="datasets">
+          <div>
+            <h3>RAGTruth · 2,700 answers</h3>
+            <p>We compared decisions with human annotations across question answering, summarization and text generated from records. We inspected examples during development.</p>
+            <a href={github + "/blob/v7.0.0/BENCHMARKS.md"}>Review results and limitations ↗</a>
+          </div>
+          <div>
+            <h3>Public Jira · 1,500 test cases</h3>
+            <p>We paired real ticket fields with template-generated claims to test whether a value belonged to the right field. The wording was controlled, so results may differ on free text.</p>
+            <a href="https://doi.org/10.5281/zenodo.15719919">Explore the source records ↗</a>
+          </div>
+        </div>
+        <div id="processing">
+          <h3>Where does your data go?</h3>
+          <p>Core checks run locally. You choose which clients receive data when you connect a judge, telemetry or external storage.</p>
         </div>
       </div>
     </section>
@@ -227,24 +262,9 @@ record = verifier.<span class="c-f">check</span>(
       </div>
     </section>
 
-    <section>
+    <section id="governance">
       <div class="wrap">
-        <p class="kicker">Works with</p>
-        <h2>Where you already look.</h2>
-        <div class="cards">
-          <div class="card"><h3>Langfuse</h3><p>Each check in the trace that produced the answer, as a guardrail observation, with the decision as a categorical score.</p><code>pip install "groundlens[langfuse]"</code></div>
-          <div class="card"><h3>Grafana and OpenTelemetry</h3><p>Spans and metrics through the providers your application already uses, and a ready dashboard.</p><code>pip install "groundlens[otel]"</code></div>
-          <div class="card"><h3>MCP</h3><p>Any MCP client gets three tools: <code>verify_answer</code>, <code>verify_run</code>, <code>verify_records</code>.</p><code>pip install "groundlens[mcp]"</code></div>
-          <div class="card"><h3>Your judge</h3><p>OpenAI and any compatible server (vLLM, Ollama, your gateway), Azure OpenAI, Bedrock. You pass the client you already use.</p><code>gl.judges.openai_compatible(client, model)</code></div>
-          <div class="card"><h3>Your keys</h3><p>Records signed in AWS KMS, Azure Key Vault or a PKCS#11 HSM. The key never leaves it.</p><code>gl.signers.aws_kms(client, key_id)</code></div>
-          <div class="card"><h3>Your storage</h3><p>S3 Object Lock, Azure Blob, Postgres or JSON Lines. Written once, never overwritten.</p><code>gl.sinks.s3_object_lock(client, bucket)</code></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <p class="kicker">For regulated teams</p>
+        <p class="kicker">AI assurance and governance</p>
         <h2>Evidence an auditor can check<br />without your software.</h2>
         <div class="split">
           <p class="sub">The <code>eu_ai_act_high_risk_v1</code> policy maps each decision to Regulation (EU) 2024/1689. It produces evidence for those controls; it does not make a system compliant on its own.</p>
@@ -259,30 +279,6 @@ record = verifier.<span class="c-f">check</span>(
           </div>
         </div>
         <p class="sub" style="margin-top:32px">Every record carries a content hash, the hash of the record before it and a signature. Anyone can check a whole log offline with the public key alone, with <code>groundlens record verify</code> or with <code>glv</code>, a single binary that needs no Python. <code>groundlens measure</code> estimates the share of wrong answers among those that passed, from a small sample your team labels.</p>
-      </div>
-    </section>
-
-    <section id="data">
-      <div class="wrap">
-        <p class="kicker">Evaluation data</p>
-        <h2>What did we test?</h2>
-        <p class="sub">GroundLens uses explicit rules. There are no model weights to train. We used these datasets to evaluate version 7.0.0.</p>
-        <div class="datasets">
-          <div>
-            <h3>RAGTruth · 2,700 answers</h3>
-            <p>We compared decisions with human annotations across question answering, summarization and text generated from records. We inspected examples during development.</p>
-            <a href={github + "/blob/v7.0.0/BENCHMARKS.md"}>Review results and limitations ↗</a>
-          </div>
-          <div>
-            <h3>Public Jira · 1,500 test cases</h3>
-            <p>We paired real ticket fields with template-generated claims to test whether a value belonged to the right field. The wording was controlled, so results may differ on free text.</p>
-            <a href="https://doi.org/10.5281/zenodo.15719919">Explore the source records ↗</a>
-          </div>
-        </div>
-        <div id="processing">
-          <h3>Where does your data go?</h3>
-          <p>Core checks run locally. You choose which clients receive data when you connect a judge, telemetry or external storage.</p>
-        </div>
       </div>
     </section>
 
@@ -303,10 +299,11 @@ record = verifier.<span class="c-f">check</span>(
         <p class="kicker">For agents</p>
         <h2>Readable by people and by models.</h2>
         <div class="agents">
-          <p class="sub">Every page here has a Markdown twin, and <code>llms.txt</code> says when to use GroundLens and when not to. An agent can also call it directly over MCP.</p>
+          <p class="sub">Use these Markdown references to look up policies, examples and limitations. To run checks from an agent, connect the GroundLens MCP server.</p>
           <ul class="links">
             <li><a href="/llms.txt">/llms.txt</a><span>when to use it, how to call it</span></li>
             <li><a href="/index.md">/index.md</a><span>this page as Markdown</span></li>
+            <li><a href="/playground.md">/playground.md</a><span>four editable examples</span></li>
             <li><a href="/compare.md">/compare.md</a><span>GroundLens and other tools</span></li>
             <li><a href={docs}>readthedocs</a><span>guides and reference</span></li>
             <li><a href="https://pypi.org/project/groundlens/">pypi</a><span>pip install groundlens</span></li>
@@ -315,7 +312,34 @@ record = verifier.<span class="c-f">check</span>(
         </div>
       </div>
     </section>
-  </main>
+
+    <section id="quickstart">
+      <div class="wrap">
+        <p class="kicker">Quick start · Python 3.10+</p>
+        <h2>Run your first local check</h2>
+        <div class="split">
+          <div>
+            <p class="sub">Install the Python package, then run this example. The two revenue figures differ, so the expected decision is FAIL.</p>
+            <div class="field-links">
+              <button class="btn install" type="button" data-copy="pip install groundlens" aria-label="Copy the install command">
+                <span>pip install groundlens</span><span class="copy">copy</span>
+              </button>
+              <a class="btn" href={docs + "/getting-started/quickstart.html"}>Read the guide ↗</a>
+            </div>
+          </div>
+          <div>
+<pre><code><span class="c-k">import</span> groundlens <span class="c-k">as</span> gl
+
+verifier = gl.<span class="c-f">Verifier</span>(sink=gl.sinks.<span class="c-f">jsonl</span>(<span class="c-s">"records/"</span>))
+record = verifier.<span class="c-f">check</span>(
+    answer=<span class="c-s">"Revenue was €42.1 million."</span>,
+    passages=[<span class="c-s">"Revenue reached €41.2 million."</span>],
+)
+<span class="c-f">print</span>(record.decision, record.reasons)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>  </main>
 
   <Footer />
 
