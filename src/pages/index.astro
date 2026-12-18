@@ -88,7 +88,8 @@ const jsonLd = [
         <h1>Deterministic<br /><span>Verification Engine</span></h1>
         <p class="lede">Guardrails for AI-generated answers. Check figures, dates and structured fields against sources. Keep signed evidence for AI assurance and governance.</p>
         <div class="actions">
-          <button class="btn btn-light install" type="button" data-copy="pip install groundlens" aria-label="Copy the install command">
+          <a class="btn btn-light" href="/playground/">Try GroundLens →</a>
+          <button class="btn install" type="button" data-copy="pip install groundlens" aria-label="Copy the install command">
             <span><span class="prompt">$</span> pip install groundlens</span>
             <span class="copy" aria-hidden="true">copy</span>
           </button>
@@ -182,7 +183,7 @@ record = verifier.<span class="c-f">check</span>(
         </div>
         <p class="sub">Plain text does not activate field checks. A policy can allow an answer with no supporting evidence.</p>
         <div class="actions field-links">
-          <a class="btn" href={docs + "/getting-started/quickstart.html#verify-a-record"}>Try the example ↗</a>
+          <a class="btn" href="/playground/?case=support">Try the example →</a>
           <a class="btn" href={github + "/blob/main/BENCHMARKS.md"}>Results and limitations ↗</a>
         </div>
       </div>

@@ -8,6 +8,8 @@ canonical: https://groundlens.dev
 
 Guardrails for AI-generated answers.
 
+[Try GroundLens](https://groundlens.dev/playground/) in your browser. No installation or API key required.
+
 GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance.
 
 ```bash

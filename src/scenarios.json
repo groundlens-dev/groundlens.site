@@ -1,0 +1,6 @@
+{
+  "finance": ["Financial reporting", "The invoice total is 120 EUR.", "The invoice total is 150 EUR.", false],
+  "support": ["Customer support", "{\"status\":\"Open\"}", "Status: Closed.", true],
+  "commercial": ["Commercial policy", "The approved discount is 10%.", "The approved discount is 15%.", false],
+  "agent": ["Agent output", "{\"status\":\"Open\"}", "Status: Open and payment has been authorized.", true]
+}
