@@ -1,0 +1,21 @@
+---
+import Head from "../components/landing/Head.astro";
+import App from "../assessment/App";
+import "../styles/studio.css";
+const title = "GroundLens Assessment — Batch verification for AI agents";
+const description = "Check agent answers against source records in your browser. Compare policies, review a sample and export signed evidence without uploading your data.";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <Head {title} {description} path="/assessment/" markdown="/assessment.md" jsonLd={[{
+    "@context":"https://schema.org","@type":"WebApplication",name:"GroundLens Assessment",description,
+    url:"https://groundlens.dev/assessment/",applicationCategory:"BusinessApplication",isAccessibleForFree:true,
+    browserRequirements:"WebAssembly and JavaScript"
+  }]}/>
+</head>
+<body>
+  <App client:load/>
+  <noscript>Enable JavaScript and WebAssembly to verify files in your browser.</noscript>
+</body>
+</html>

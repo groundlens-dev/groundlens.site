@@ -6,7 +6,9 @@ canonical: https://groundlens.dev/
 
 # GroundLens — Deterministic Verification Engine for AI Agents
 
-[Try GroundLens](https://groundlens.dev/playground/) in your browser. No installation or API key required.
+[Run an assessment](https://groundlens.dev/assessment/) to review up to 2,000 answers locally, compare policies and export signed records. [Format and limitations](https://groundlens.dev/assessment.md).
+
+[Open Playground](https://groundlens.dev/playground/) in your browser. No installation or API key required.
 
 GroundLens checks AI agent and RAG answers against source documents and JSON records. Verify figures, dates and fields locally and keep signed evidence.
 

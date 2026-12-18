@@ -2,7 +2,8 @@
 import Footer from "../components/landing/Footer.astro";
 import Head from "../components/landing/Head.astro";
 import Nav from "../components/landing/Nav.astro";
-import Playground from "../components/landing/Playground.astro";
+import Playground from "../assessment/Playground";
+import "../styles/studio.css";
 const title = "Verification playground — GroundLens";
 const description = "Check an AI answer against a source in your browser. Inspect the evidence and download a signed record.";
 ---
@@ -25,7 +26,9 @@ const description = "Check an AI answer against a source in your browser. Inspec
 <Nav />
 <main class="wrap lab">
   <h1>Verification <span>playground</span></h1>
-  <Playground />
+  <p>Change the source or answer and verify again. Your inputs stay in this browser.</p>
+  <Playground client:load />
+  <noscript>Enable JavaScript and WebAssembly to verify an answer.</noscript>
 </main>
 <Footer />
 </body>
