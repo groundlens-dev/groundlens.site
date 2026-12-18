@@ -1,7 +1,8 @@
 import scenarios from "./scenarios.json";
 
 const el = (id) => document.getElementById(id);
-const requested = new URLSearchParams(location.search).get("case");
+const embedded = document.getElementById("playground");
+const requested = embedded ? "finance" : new URLSearchParams(location.search).get("case");
 const id = Object.hasOwn(scenarios, requested) ? requested : "finance";
 const link = document.querySelector(`[data-case="${id}"]`);
 link.setAttribute("aria-current", "page");
@@ -102,4 +103,15 @@ el("share").onclick = () => copy(link.href);
 el("reset").onclick = reset;
 el("check").oninput = () => clear("Inputs changed. Verify again to update the result.");
 el("check").onsubmit = (event) => { event.preventDefault(); verify(); };
-reset();
+if (embedded && "IntersectionObserver" in window) {
+  // Avoid downloading the engine unless the visitor reaches the example.
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      if (!worker && el("verify").disabled) verify();
+    }
+  });
+  observer.observe(embedded);
+} else {
+  reset();
+}
