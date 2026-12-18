@@ -1,0 +1,65 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -57 +57 @@
+-chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
++chrono = { version = "0.4", default-features = false, features = ["clock", "std", "wasmbind"] }
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -179,0 +180 @@
++ "js-sys",
+@@ -180,0 +182 @@
++ "wasm-bindgen",
+@@ -513,0 +516 @@
++ "js-sys",
+@@ -515,0 +519 @@
++ "wasm-bindgen",
+@@ -536,0 +541 @@
++ "js-sys",
+@@ -539,0 +545 @@
++ "wasm-bindgen",
+@@ -560,0 +567,2 @@
++ "getrandom 0.2.17",
++ "getrandom 0.4.3",
+@@ -574,0 +583,2 @@
++ "wasm-bindgen",
++ "web-time",
+@@ -1488,0 +1499,10 @@
++name = "web-time"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
++dependencies = [
++ "js-sys",
++ "wasm-bindgen",
++]
++
++[[package]]
+--- a/crates/gl-engine/Cargo.toml
++++ b/crates/gl-engine/Cargo.toml
+@@ -34,0 +35,9 @@
++
++[lib]
++crate-type = ["cdylib","rlib"]
++
++[target.'cfg(target_arch="wasm32")'.dependencies]
++web-time = "1"
++getrandom = { version = "0.2", features = ["js"] }
++wasm-bindgen = "=0.2.128"
++random4 = { package="getrandom",version="0.4",features=["wasm_js"] }
+--- a/crates/gl-engine/src/lib.rs
++++ b/crates/gl-engine/src/lib.rs
+@@ -149 +149 @@
+-    let started = std::time::Instant::now();
++    let started = web_time::Instant::now();
+@@ -206 +206 @@
+-        let t = std::time::Instant::now();
++        let t = web_time::Instant::now();
+@@ -579,0 +580,8 @@
++
++#[wasm_bindgen::prelude::wasm_bindgen]
++pub fn check_web(answer: &str, passage: &str, fields: bool) -> std::result::Result<String, String> {
++    let mut req=VerifyRequest::new(answer,vec![gl_core::Source{id:"source_1".into(), text:passage.into(), locator:None, provenance:Default::default()}]);
++    if fields {req.policy_yaml = include_str!("../../../policies/groundlens_fields_v1.yaml").to_owned();}
++    let rec=verify(&req).map_err(|e|e.to_string())?;
++    serde_json::to_string(&rec).map_err(|e|e.to_string())
++}

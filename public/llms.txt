@@ -2,6 +2,8 @@
 
 > GroundLens is a deterministic verification engine. Check figures, dates and structured fields against your sources. Apply your policy and keep signed evidence for AI assurance and governance. Open source (Apache-2.0), a Python package with a Rust engine. `pip install groundlens`.
 
+[Try GroundLens](https://groundlens.dev/playground/) in your browser. No installation or API key required.
+
 ## Check a ticket with GroundLens 7
 
 Use `groundlens_fields_v1` with a JSON object as the source for one entity.
