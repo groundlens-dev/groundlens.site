@@ -1,5 +1,6 @@
 ---
 import "../../styles/landing.css";
+import { variables } from "../../design-system/tokens";
 
 interface Props {
 	title: string;
@@ -24,7 +25,8 @@ const image = `${site}/og.png`;
 <link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png" />
 <link rel="icon" href="/Favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="theme-color" content="#030E29" />
+<meta name="theme-color" content="#ffffff" />
+<style is:inline set:html={variables}></style>
 <meta property="og:site_name" content="GroundLens" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="GroundLens" />

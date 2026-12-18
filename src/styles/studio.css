@@ -1,0 +1,388 @@
+.lab,
+.studio,
+.mapping,
+.drop,
+.detail {
+	font: 450 15px / 1.55 var(--sans);
+	color: var(--text);
+	overflow-wrap: anywhere;
+}
+.lab {
+	max-width: 1080px;
+	padding: 64px 0;
+}
+.lab h1,
+.workspace h1 {
+	font-size: clamp(34px, 4vw, 48px);
+	font-weight: 650;
+	letter-spacing: -0.05em;
+	line-height: 1.08;
+	margin: 0;
+}
+.lab p,
+.workspace p,
+.detail p,
+.drop p {
+	color: var(--muted);
+}
+.lab small,
+.studio small,
+.mapping small,
+.detail small {
+	color: var(--faint);
+	font-size: 13px;
+}
+.row,
+.topline,
+.finding,
+.side button,
+.topline span {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.scenarios {
+	margin: 30px 0 18px;
+}
+.panel,
+.preview,
+.gridbox {
+	border-radius: 12px;
+	border: 1px solid var(--line);
+	margin: 22px 0;
+	background: white;
+	box-shadow: 0 2px 6px #0f244507;
+}
+.panel,
+.preview {
+	padding: clamp(18px, 2.4vw, 30px);
+}
+.pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	margin: 6px 0 24px;
+}
+.lab textarea {
+	font: 15px / 1.6 var(--mono);
+	color: var(--text);
+}
+.lab .MuiSelect-select {
+	min-width: 125px;
+}
+.panel details,
+.detail details,
+.checkline {
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+	margin-top: 12px;
+}
+.panel summary,
+.detail summary,
+.drop a,
+.side a:not(.brand) {
+	color: var(--blue);
+	font-weight: 550;
+	cursor: pointer;
+}
+.panel pre,
+.mapping pre,
+.detail pre {
+	margin: 12px 0;
+	max-height: 300px;
+	white-space: pre-wrap;
+	overflow: auto;
+	overflow-wrap: anywhere;
+	font-size: 13px;
+}
+.checkline small {
+	display: block;
+	margin-bottom: 6px;
+}
+.studio {
+	display: grid;
+	grid-template-columns: 232px minmax(0, 1fr);
+	min-height: 100vh;
+}
+.side {
+	position: sticky;
+	top: 0;
+	align-self: start;
+	min-height: 100vh;
+	padding: 28px 16px;
+	border-right: 1px solid var(--line);
+	background: #fafbfe;
+}
+.side .brand,
+.side small,
+.side a:not(.brand) {
+	margin: 0 12px;
+}
+.side small,
+.welcome small {
+	display: block;
+	font: 550 12px var(--mono);
+	letter-spacing: 0.07em;
+	color: var(--faint);
+	text-transform: uppercase;
+}
+.side small {
+	margin-top: 38px;
+	margin-bottom: 14px;
+}
+.side button,
+.finding,
+.metrics button {
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font: 500 14px var(--sans);
+	width: 100%;
+	text-align: left;
+	padding: 11px 12px;
+	cursor: pointer;
+	border-radius: 7px;
+}
+.side button {
+	margin: 3px 0;
+}
+.side button[aria-current],
+.side button:hover:enabled,
+.finding:hover:enabled,
+.metrics button:hover {
+	background: #eeebff;
+	color: var(--blue);
+}
+.side button:disabled {
+	color: #68758a;
+	cursor: default;
+}
+.side nav {
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--line);
+	margin-bottom: 20px;
+}
+.side a:not(.brand) {
+	display: block;
+	font-size: 14px;
+	text-decoration: none;
+	padding: 6px 0;
+}
+.workspace {
+	min-width: 0;
+	width: min(100%, 1270px);
+	margin: 0 auto;
+	padding: 0 clamp(20px, 4vw, 64px) 80px;
+}
+.topline {
+	min-height: 76px;
+	border-bottom: 1px solid var(--line);
+	justify-content: space-between;
+	font-size: 14px;
+	color: var(--faint);
+	margin-bottom: 38px;
+}
+.topline span {
+	gap: 6px;
+}
+.welcome {
+	padding: clamp(12px, 4vw, 62px) 0;
+	max-width: 780px;
+}
+.welcome h1 {
+	max-width: 660px;
+	font-size: clamp(38px, 5vw, 62px);
+	margin: 16px 0;
+}
+.welcome > p {
+	font-size: 19px;
+	max-width: 600px;
+	margin: 0 0 26px;
+}
+.welcome small {
+	color: var(--blue);
+}
+.preview {
+	margin-top: 44px;
+	background: var(--bg-raised);
+	box-shadow: none;
+}
+.preview p {
+	margin: 5px 0 12px;
+}
+.preview .pair {
+	margin: 20px 0 0;
+}
+.preview .pair > div {
+	border-top: 1px solid var(--line-strong);
+	padding-top: 16px;
+}
+.heading h1 {
+	font-size: 36px;
+	margin-right: auto;
+}
+.workspace h2,
+.detail h2 {
+	font-size: 22px;
+	letter-spacing: -0.03em;
+	margin: 28px 0 16px;
+}
+.panel h2 {
+	margin-top: 0;
+}
+.segments {
+	display: flex;
+	height: 14px;
+	border-radius: 6px;
+	overflow: hidden;
+	margin: 24px 0 14px;
+	gap: 2px;
+}
+.metrics {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	margin: 0 -10px 14px;
+}
+.metrics small {
+	display: block;
+}
+.metrics i {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	margin-right: 5px;
+}
+.metrics strong {
+	font-size: 30px;
+	font-weight: 650;
+	letter-spacing: -0.04em;
+	margin-right: 6px;
+	color: var(--text);
+}
+.finding,
+.saved {
+	border-top: 1px solid var(--line);
+	padding: 16px 6px;
+	border-radius: 0;
+}
+.finding b,
+.saved small {
+	margin-left: auto;
+}
+.gridbox {
+	overflow: auto;
+}
+.gridbox td {
+	max-width: 350px;
+	overflow-wrap: anywhere;
+}
+.clip {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.gridbox > p {
+	text-align: center;
+}
+.detail {
+	width: min(520px, 96vw);
+	padding: 28px;
+}
+.mapping {
+	display: grid;
+	gap: 20px;
+	padding: 16px 0;
+}
+.drop {
+	border: 1px dashed var(--line-strong);
+	border-radius: 10px;
+	padding: 32px;
+	text-align: center;
+	background: var(--bg-raised);
+}
+.workspace .MuiLinearProgress-root {
+	margin: 18px 0;
+}
+@media (max-width: 900px) {
+	.studio {
+		display: block;
+	}
+	.side {
+		position: static;
+		min-height: 0;
+		padding: 16px;
+		border-bottom: 1px solid var(--line);
+	}
+	.side nav {
+		display: flex;
+		overflow: auto;
+		gap: 6px;
+		border: 0;
+		margin: 10px 0 0;
+		padding: 0;
+	}
+	.side button {
+		flex-wrap: nowrap;
+		white-space: nowrap;
+		gap: 6px;
+		width: auto;
+	}
+	.side small,
+	.side a:not(.brand) {
+		display: none;
+	}
+	.metrics {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.topline {
+		min-height: 54px;
+		margin-bottom: 20px;
+	}
+}
+@media (max-width: 620px) {
+	.pair {
+		grid-template-columns: 1fr;
+	}
+	.lab {
+		padding: 36px 0;
+	}
+	.scenarios {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px;
+	}
+	.scenarios a {
+		font-size: 13px;
+		padding: 8px 4px;
+	}
+	.workspace .MuiTextField-root {
+		width: 100%;
+	}
+	.metrics strong {
+		font-size: 24px;
+		display: block;
+	}
+	.finding span {
+		flex: 1;
+	}
+}
+@media print {
+	.studio {
+		display: block;
+	}
+	.studio .side,
+	.studio .topline,
+	.studio .MuiButton-root,
+	.studio .MuiAlert-root {
+		display: none;
+	}
+	.studio .workspace {
+		padding: 0;
+	}
+	.panel {
+		box-shadow: none;
+	}
+}

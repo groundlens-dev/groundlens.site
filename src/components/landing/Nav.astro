@@ -3,15 +3,34 @@ import Mark from "./Mark.astro";
 ---
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="GroundLens home"><Mark /> GroundLens</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/playground/">Playground</a>
-      <a href="/#how">How it works</a>
-      <a href="/#quickstart">Quick start</a>
-      <a href="/#data">Evaluation</a>
+    <a class="brand" href="/" aria-label="GroundLens home"><Mark />GroundLens</a>
+    <nav class="nav-links" aria-label="Product">
+      <a href="/#how">Product</a>
+      <a href="/#data">Benchmarks</a>
+      <details>
+        <summary>Developers</summary>
+        <div>
+          <a href="/#quickstart">Quick start</a>
+          <a href="/#integrations">Integrations & MCP</a>
+          <a href="https://groundlens.readthedocs.io/">Documentation ↗</a>
+          <a href="https://github.com/groundlens-dev/groundlens">GitHub ↗</a>
+          <a href="https://pypi.org/project/groundlens/">PyPI ↗</a>
+        </div>
+      </details>
       <a href="/compare/">Compare</a>
-      <a href="https://groundlens.readthedocs.io">Docs ↗</a>
     </nav>
-    <a class="btn nav-cta" href="#contact">Contact</a>
+    <div class="nav-cta">
+      <a class="btn" href="/playground/">Playground ↗</a>
+      <a class="btn btn-light" href="/assessment/">Assessment →</a>
+    </div>
   </div>
 </header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".nav-links details");
+  document.addEventListener("click", e => {
+    if (menu && !(e.target as Element).closest(".nav-links summary")) menu.open = false;
+  });
+  document.addEventListener("keydown", e => {
+    if (menu?.open && e.key === "Escape") { menu.open = false; menu.querySelector("summary")?.focus(); }
+  });
+</script>

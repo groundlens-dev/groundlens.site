@@ -1,0 +1,5 @@
+id,source,answer
+INV-1042,The invoice total is 120 EUR.,The invoice total is 150 EUR.
+INV-1043,The invoice total is 240 EUR.,The invoice total is 240 EUR.
+TKT-231,"{""status"":""Open""}",Status: Open and payment has been authorized.
+INV-1044,The invoice total is 420 EUR.,Payment was authorized.

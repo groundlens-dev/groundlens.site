@@ -17,7 +17,7 @@ for (const id of ["playground", "ticket", "how", "integrations", "data", "catche
   assert.ok(pos > last, id);
   last = pos;
 }
-for (const path of ["", "playground/", "compare/"]) {
+for (const path of ["", "playground/", "assessment/", "compare/"]) {
   const html = read(path + "index.html");
   const url = "https://groundlens.dev/" + path;
   assert.ok(sitemap.includes("<loc>" + url + "</loc>"));
@@ -29,8 +29,8 @@ for (const path of ["", "playground/", "compare/"]) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, hash] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(hash), hash);
-  if (path !== "compare/") {
-    assert.equal(html.match(/<a data-case=/g).length, 4);
-    assert.ok(html.includes("The invoice total is 120 EUR.</textarea>"));
+  if (!path || path === "playground/") {
+    assert.equal(html.match(/ data-case=/g).length, 4);
+    assert.ok(html.includes("120 EUR"));
   }
 }

@@ -54,11 +54,12 @@
 @@ -206 +206 @@
 -        let t = std::time::Instant::now();
 +        let t = web_time::Instant::now();
-@@ -579,0 +580,8 @@
+@@ -579,0 +580,9 @@
 +
 +#[wasm_bindgen::prelude::wasm_bindgen]
-+pub fn check_web(answer: &str, passage: &str, fields: bool) -> std::result::Result<String, String> {
++pub fn check_web(answer: &str, passage: &str, fields: bool, previous: Option<String>) -> std::result::Result<String, String> {
 +    let mut req=VerifyRequest::new(answer,vec![gl_core::Source{id:"source_1".into(), text:passage.into(), locator:None, provenance:Default::default()}]);
++    req.previous_record_hash = previous;
 +    if fields {req.policy_yaml = include_str!("../../../policies/groundlens_fields_v1.yaml").to_owned();}
 +    let rec=verify(&req).map_err(|e|e.to_string())?;
 +    serde_json::to_string(&rec).map_err(|e|e.to_string())
